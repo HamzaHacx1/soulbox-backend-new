@@ -1,0 +1,559 @@
+{
+  "adventurer": {
+    "name": "The Adventurer",
+    "short": "Adventurer",
+    "article": "an",
+    "title": [
+      "THE",
+      "ADVENTURER"
+    ],
+    "share": 9,
+    "house": "Soul",
+    "quote": "Why would I ever read about normal people having coffee when uncharted worlds exist?",
+    "signs": [
+      "Has a favourite country. It's fictional.",
+      "Has walked into a wardrobe hoping for Narnia",
+      "Skims any chapter set in an office"
+    ],
+    "allies": [
+      "heroschild",
+      "fictionnerd"
+    ],
+    "clashes": [
+      "highbrow",
+      "nihilist"
+    ],
+    "theme": {
+      "bg": "#1D3D63",
+      "accent": "#E2C98A",
+      "pill": "#3D5879",
+      "pillneg": "#5A6F88",
+      "text": "#F5EFE0",
+      "ring": "#132840",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5C2B5",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#132840",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "fictionnerd": {
+    "name": "The Fiction Nerd",
+    "short": "Fiction Nerd",
+    "article": "a",
+    "title": [
+      "THE",
+      "FICTION NERD"
+    ],
+    "share": 7,
+    "house": "Soul",
+    "quote": "A forty page lore appendix and a complicated magic system is my idea of relaxing.",
+    "signs": [
+      "Reads the appendix. Voluntarily.",
+      "Has fact-checked the author. And won.",
+      "Has paused a chapter to explain the lore"
+    ],
+    "allies": [
+      "detective",
+      "adventurer"
+    ],
+    "clashes": [
+      "smutter",
+      "empath"
+    ],
+    "theme": {
+      "bg": "#1B2F6E",
+      "accent": "#E2C98A",
+      "pill": "#3B4C82",
+      "pillneg": "#5C6A95",
+      "text": "#F5EFE0",
+      "ring": "#121F48",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F4BDB0",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#121F48",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "heroschild": {
+    "name": "Hero's Child",
+    "short": "Hero's Child",
+    "article": "a",
+    "title": [
+      "HERO'S",
+      "CHILD"
+    ],
+    "share": 8,
+    "house": "Soul",
+    "quote": "Give me an imperfect underdog in an impossible fight and I'll defend them with my life.",
+    "signs": [
+      "Gets goosebumps at the comeback speech",
+      "Would follow any farm boy into battle",
+      "Still hasn't forgiven the mentor for dying"
+    ],
+    "allies": [
+      "cupid",
+      "pilgrim"
+    ],
+    "clashes": [
+      "nihilist",
+      "spectator"
+    ],
+    "theme": {
+      "bg": "#24508F",
+      "accent": "#E2C98A",
+      "pill": "#43689F",
+      "pillneg": "#556E94",
+      "text": "#F5EFE0",
+      "ring": "#17345D",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#17345D",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "detective": {
+    "name": "The Armchair Detective",
+    "short": "Armchair Detective",
+    "article": "an",
+    "title": [
+      "THE ARMCHAIR",
+      "DETECTIVE"
+    ],
+    "share": 6,
+    "house": "Soul",
+    "quote": "I knew who did it on page 40. I'm just waiting for the author to catch up.",
+    "signs": [
+      "Clocked the killer at the dedication page",
+      "Trusts the narrator less than the prime suspect",
+      "Will explain why Poirot beats Sherlock. Unprompted."
+    ],
+    "allies": [
+      "fictionnerd",
+      "adrenaline"
+    ],
+    "clashes": [
+      "cupid",
+      "smutter"
+    ],
+    "theme": {
+      "bg": "#111A2E",
+      "accent": "#E2C98A",
+      "pill": "#323A4B",
+      "pillneg": "#575D6B",
+      "text": "#F5EFE0",
+      "ring": "#0B111E",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F0A28F",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#0B111E",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "pilgrim": {
+    "name": "The Pilgrim",
+    "short": "Pilgrim",
+    "article": "a",
+    "title": [
+      "THE",
+      "PILGRIM"
+    ],
+    "share": 3,
+    "house": "Soul",
+    "quote": "You read for the plot. I read to have an existential crisis by chapter four.",
+    "signs": [
+      "Treats The Alchemist like a holy book",
+      "Has stared at a wall after the last page",
+      "Will explain what Dune is really about. For 40 minutes."
+    ],
+    "allies": [
+      "heroschild",
+      "highbrow"
+    ],
+    "clashes": [
+      "adrenaline",
+      "smutter"
+    ],
+    "theme": {
+      "bg": "#34506B",
+      "accent": "#E2C98A",
+      "pill": "#506880",
+      "pillneg": "#5E6E7F",
+      "text": "#F5EFE0",
+      "ring": "#223446",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#223446",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "highbrow": {
+    "name": "The Highbrow",
+    "short": "Highbrow",
+    "article": "a",
+    "title": [
+      "THE",
+      "HIGHBROW"
+    ],
+    "share": 5,
+    "house": "Mind",
+    "quote": "Yes, I did highlight that obscure philosophical quote, and no, you probably would not get it.",
+    "signs": [
+      "Owns the Booker shortlist before it's announced",
+      "Reads the translator's note first",
+      "Pretends not to know what BookTok is"
+    ],
+    "allies": [
+      "secretauthor"
+    ],
+    "clashes": [
+      "smutter",
+      "adrenaline"
+    ],
+    "theme": {
+      "bg": "#0A3A30",
+      "accent": "#D4B66A",
+      "pill": "#2C564D",
+      "pillneg": "#50726B",
+      "text": "#F5EFE0",
+      "ring": "#06261F",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F4BDB0",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#06261F",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "secretauthor": {
+    "name": "The Secret Author",
+    "short": "Secret Author",
+    "article": "a",
+    "title": [
+      "THE SECRET",
+      "AUTHOR"
+    ],
+    "share": 4,
+    "house": "Mind",
+    "quote": "The author's prose is good. Could be a little better though.",
+    "signs": [
+      "Has a novel in their Notes app. Chapter three, forever.",
+      "Owns Stephen King's On Writing. Highlighted all of it.",
+      "Has said “show, don't tell” about a text message"
+    ],
+    "allies": [
+      "highbrow"
+    ],
+    "clashes": [
+      "spectator",
+      "smutter"
+    ],
+    "theme": {
+      "bg": "#1E4A3A",
+      "accent": "#D4B66A",
+      "pill": "#3E6356",
+      "pillneg": "#577268",
+      "text": "#F5EFE0",
+      "ring": "#143026",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#143026",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "smutter": {
+    "name": "The Smutter",
+    "short": "Smutter",
+    "article": "a",
+    "title": [
+      "THE",
+      "SMUTTER"
+    ],
+    "share": 20,
+    "house": "Body",
+    "quote": "Give me unbearable tension, terrible decisions, and three chapters I would never let my mother see.",
+    "signs": [
+      "Reads on a Kindle so the train can't judge",
+      "Picks by trope. Rates in chillies.",
+      "Red flag in real life. Husband material in fiction."
+    ],
+    "allies": [
+      "cupid",
+      "spectator"
+    ],
+    "clashes": [
+      "highbrow",
+      "pilgrim"
+    ],
+    "theme": {
+      "bg": "#3A1A3E",
+      "accent": "#E7B8F0",
+      "pill": "#563A59",
+      "pillneg": "#745D77",
+      "text": "#F5EFE0",
+      "ring": "#261128",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F2B1A1",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#261128",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "cupid": {
+    "name": "The Cupid",
+    "short": "Cupid",
+    "article": "a",
+    "title": [
+      "THE",
+      "CUPID"
+    ],
+    "share": 11,
+    "house": "Heart",
+    "quote": "I would survive five hundred pages of agony just to watch two idiots finally hold hands.",
+    "signs": [
+      "Has rewound Darcy's hand flex. Repeatedly.",
+      "Has screamed into a pillow at “he fell first”",
+      "Has written “they're married” in the margins"
+    ],
+    "allies": [
+      "empath",
+      "smutter"
+    ],
+    "clashes": [
+      "nihilist",
+      "detective"
+    ],
+    "theme": {
+      "bg": "#A3122B",
+      "accent": "#F7D6D0",
+      "pill": "#B03349",
+      "pillneg": "#AB4F5F",
+      "text": "#F5EFE0",
+      "ring": "#6A0C1C",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#6A0C1C",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "empath": {
+    "name": "The Empath",
+    "short": "Empath",
+    "article": "an",
+    "title": [
+      "THE",
+      "EMPATH"
+    ],
+    "share": 9,
+    "house": "Heart",
+    "quote": "I am still genuinely grieving a fictional character who died four books ago and refuse to heal.",
+    "signs": [
+      "Has a comfort reread for every season",
+      "Reads under a duvet with a hot chocolate. In July.",
+      "Has apologised to a book for cracking the spine"
+    ],
+    "allies": [
+      "cupid",
+      "pilgrim"
+    ],
+    "clashes": [
+      "nihilist",
+      "spectator"
+    ],
+    "theme": {
+      "bg": "#96301F",
+      "accent": "#F7D6D0",
+      "pill": "#A54D3E",
+      "pillneg": "#985C51",
+      "text": "#F5EFE0",
+      "ring": "#621F14",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F4BDB0",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#621F14",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "spectator": {
+    "name": "The Spectator",
+    "short": "Spectator",
+    "article": "a",
+    "title": [
+      "THE",
+      "SPECTATOR"
+    ],
+    "share": 7,
+    "house": "Heart",
+    "quote": "A character's life is falling apart. I've brought snacks.",
+    "signs": [
+      "Has never trusted a fictional best friend",
+      "Lives for the dinner party where it all comes out",
+      "Says “leave him, sis” by chapter two"
+    ],
+    "allies": [
+      "smutter",
+      "nihilist"
+    ],
+    "clashes": [
+      "empath",
+      "heroschild"
+    ],
+    "theme": {
+      "bg": "#7A1636",
+      "accent": "#F7D6D0",
+      "pill": "#8D3752",
+      "pillneg": "#9C576C",
+      "text": "#F5EFE0",
+      "ring": "#4F0E23",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#4F0E23",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "nihilist": {
+    "name": "The Nihilist",
+    "short": "Nihilist",
+    "article": "a",
+    "title": [
+      "THE",
+      "NIHILIST"
+    ],
+    "share": 3,
+    "house": "Body",
+    "quote": "If everyone survives and learns a valuable lesson at the end, I want my time back.",
+    "signs": [
+      "Only gives five stars if it ruined their week",
+      "Has asked BookTok to emotionally destroy them. Politely.",
+      "Recommended American Psycho as a beach read"
+    ],
+    "allies": [
+      "spectator",
+      "adrenaline"
+    ],
+    "clashes": [
+      "cupid",
+      "empath"
+    ],
+    "theme": {
+      "bg": "#2B2238",
+      "accent": "#E7B8F0",
+      "pill": "#494154",
+      "pillneg": "#6A6373",
+      "text": "#F5EFE0",
+      "ring": "#1C1624",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F3B3A4",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#1C1624",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  },
+  "adrenaline": {
+    "name": "The Adrenaline Junkie",
+    "short": "Adrenaline Junkie",
+    "article": "an",
+    "title": [
+      "THE ADRENALINE",
+      "JUNKIE"
+    ],
+    "share": 8,
+    "house": "Body",
+    "quote": "If a book does not ruin my resting heart rate, then please keep that book.",
+    "signs": [
+      "Found their favourite ever book in an airport",
+      "Thinks Lee Child is criminally underrated",
+      "Thinks Jane Austen needed more car chases"
+    ],
+    "allies": [
+      "detective",
+      "adventurer"
+    ],
+    "clashes": [
+      "highbrow",
+      "secretauthor"
+    ],
+    "theme": {
+      "bg": "#4A2F86",
+      "accent": "#E7B8F0",
+      "pill": "#634C97",
+      "pillneg": "#75639C",
+      "text": "#F5EFE0",
+      "ring": "#301F57",
+      "panel": "rgba(0,0,0,.16)",
+      "tky": "#A6DB8F",
+      "tkn": "#F5BFB3",
+      "ctabg": "#F5EFE0",
+      "ctatext": "#301F57",
+      "crestbg": "transparent",
+      "vig": ".35",
+      "glow": ".06",
+      "chip": "rgba(255,255,255,.10)",
+      "track": "rgba(255,255,255,.25)"
+    }
+  }
+}

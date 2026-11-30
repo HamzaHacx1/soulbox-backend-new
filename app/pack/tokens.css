@@ -1,0 +1,51 @@
+/* SoulBox design tokens (30 Nov 2026). Every screen uses these values and no others. */
+:root {
+  /* Colour */
+  --navy-top: #283a7a;      /* top of the page gradient */
+  --navy: #1d2660;          /* middle */
+  --navy-deep: #161d48;     /* bottom; also text on gold buttons */
+  --navy-panel: #141a40;    /* cards, panels */
+  --navy-ink: rgba(9,12,34,.45); /* reading "page" behind passages */
+  --gold: #E3CA8A;          /* primary buttons, labels, ticks, progress */
+  --gold-deep: #C9A55E;     /* rings, rules */
+  --gold-line: rgba(227,202,138,.35); /* borders */
+  --cream: #F3EBDA;         /* body text */
+  --cream-bright: #FBF4E6;  /* headlines */
+  --cream-soft: #D9D2C3;    /* italic lines */
+  --muted: #BFC3DA;         /* secondary text */
+  --faint: #8E93B5;         /* hints, tertiary links */
+  /* House colours (reveals, map, crests) */
+  --body: #B06AB8; --heart: #C2475A; --soul: #6E8CC2; --mind: #4FA07A;
+
+  /* Type */
+  --serif: 'Cormorant Garamond', serif;   /* headlines, italic lines, passages */
+  --sans: 'Jost', sans-serif;             /* buttons, labels, numbers in UI */
+  --display: 'Cinzel', serif;             /* reveal names, door titles, grade letters */
+  /* Master Card / pair card / cover keep their own fonts as shipped in their templates */
+
+  /* Sizes (at 390px wide) */
+  --h1: 600 29px/1.12 var(--serif);       /* question titles */
+  --h1-big: 600 34px/1.1 var(--serif);    /* page headlines */
+  --italic-line: italic 500 20px/1.3 var(--serif);
+  --passage: 500 17.5px/1.38 var(--serif);
+  --label: 600 10px/1 var(--sans);        /* + letter-spacing: 3px; uppercase */
+  --button: 600 16px/1 var(--sans);
+
+  /* Shape */
+  --r-card: 12px; --r-page: 8px; --r-pill: 40px;
+  --shadow-card: 0 8px 18px rgba(0,0,0,.35);
+  --glow-selected: 0 0 0 2px var(--gold), 0 0 22px rgba(227,202,138,.45);
+  --pad-x: 22px;
+
+  /* Motion */
+  --tap: 120ms ease-out;        /* answer highlight */
+  --advance: 250ms ease;        /* auto-advance after a tap (wait 250ms, then next screen) */
+  --house-reveal: 2500ms;       /* House reveal animation */
+  --archetype-reveal: 3000ms;   /* archetype reveal animation, minimum */
+}
+body {
+  background: radial-gradient(ellipse 120% 60% at 50% 0%, var(--navy-top) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums;
+}

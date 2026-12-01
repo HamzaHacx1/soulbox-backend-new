@@ -1,0 +1,1316 @@
+{
+ "doors": [
+  {
+   "label": "Fantasy",
+   "genre": "Fantasy",
+   "colour": "#1F3A2E",
+   "icon": "M12 2 C8 8 4 10 4 15 a8 8 0 0 0 16 0 C20 10 16 8 12 2Z"
+  },
+  {
+   "label": "Science Fiction",
+   "genre": "Science Fiction",
+   "colour": "#1A1D3D",
+   "icon": "M12 3 a9 9 0 1 0 0.01 0 M2 13 C8 9 16 9 22 13"
+  },
+  {
+   "label": "Romance",
+   "genre": "Romance",
+   "route": true,
+   "colour": "#7A2436",
+   "icon": "M12 20 C4 14 2 10 2 7 a5 5 0 0 1 10 -1 a5 5 0 0 1 10 1 C22 10 20 14 12 20Z"
+  },
+  {
+   "label": "Historical",
+   "genre": "Historical",
+   "colour": "#2A4B3C",
+   "icon": "M12 4 a8 8 0 1 0 0.01 0 M12 7 V12 L15 14"
+  },
+  {
+   "label": "Horror",
+   "genre": "Horror",
+   "colour": "#202634",
+   "icon": "M4 6 C6 3 9 4 9 7 C10 4 14 4 15 7 C15 4 18 3 20 6 L18 20 H6Z"
+  },
+  {
+   "label": "Mystery",
+   "genre": "Mystery",
+   "colour": "#3A2C22",
+   "icon": "M10 4 a6 6 0 1 0 0.01 0 M14.5 14.5 L21 21"
+  },
+  {
+   "label": "The Literary",
+   "genre": "The Literary",
+   "colour": "#55566A",
+   "icon": "M3 5 Q12 2 21 5 V20 Q12 17 3 20Z M12 4 V18"
+  },
+  {
+   "label": "Contemporary",
+   "genre": "Contemporary",
+   "colour": "#5E3A4E",
+   "icon": "M4 20 V9 L12 4 L20 9 V20Z M9 20 V13 H15 V20"
+  }
+ ],
+ "romanceRoute": {
+  "prompt": "Love takes place where, for you?",
+  "options": [
+   {
+    "label": "The Fantastical",
+    "genre": "Romantasy",
+    "img": "route_romantasy"
+   },
+   {
+    "label": "The Grounded",
+    "genre": "Romance",
+    "img": "route_romance"
+   }
+  ]
+ },
+ "flavourPrompt": "Choose the image that feels like your world.",
+ "subflavourPrompt": "Refine your choice.",
+ "flavours": {
+  "Fantasy": [
+   {
+    "label": "Grand Adventure",
+    "value": "fantasy_grand_adventure",
+    "img": "route_fantasy_grand_adventure",
+    "sub": [
+     {
+      "label": "Epic Quests",
+      "value": "fantasy_epic_quests",
+      "img": "route_fantasy_epic_quests",
+      "flavour": "Epic Quests"
+     },
+     {
+      "label": "Clever Sparks",
+      "value": "fantasy_clever_sparks",
+      "img": "route_fantasy_clever_sparks",
+      "flavour": "Clever Sparks"
+     }
+    ]
+   },
+   {
+    "label": "Survive",
+    "value": "fantasy_survive",
+    "img": "route_fantasy_survive",
+    "sub": [
+     {
+      "label": "Lone Wolves",
+      "value": "fantasy_lone_wolves",
+      "img": "route_fantasy_lone_wolves",
+      "flavour": "Lone Wolves"
+     },
+     {
+      "label": "Wartime Epics",
+      "value": "fantasy_wartime_epics",
+      "img": "route_fantasy_wartime_epics",
+      "flavour": "Wartime Epics"
+     },
+     {
+      "label": "Blazing Trials",
+      "value": "fantasy_blazing_trials",
+      "img": "route_fantasy_blazing_trials",
+      "flavour": "Blazing Trials"
+     }
+    ]
+   },
+   {
+    "label": "Heart & Home",
+    "value": "fantasy_heart_home",
+    "img": "route_fantasy_heart_home",
+    "sub": [
+     {
+      "label": "Cosy Realms",
+      "value": "fantasy_cosy_realms",
+      "img": "route_fantasy_cosy_realms",
+      "flavour": "Cozy Realms"
+     },
+     {
+      "label": "Whispers & Wonders",
+      "value": "fantasy_whispers_wonders",
+      "img": "route_fantasy_whispers_wonders",
+      "flavour": "Whispers & Wonder"
+     }
+    ]
+   },
+   {
+    "label": "Sacred or Strange",
+    "value": "fantasy_sacred_strange",
+    "img": "route_fantasy_sacred_strange",
+    "sub": [
+     {
+      "label": "Sacred Myths",
+      "value": "fantasy_sacred_myths",
+      "img": "route_fantasy_sacred_myths",
+      "flavour": "Sacred Myths"
+     },
+     {
+      "label": "Weird",
+      "value": "fantasy_weird",
+      "img": "route_fantasy_weird",
+      "flavour": "Weird"
+     }
+    ]
+   },
+   {
+    "label": "Schemes & Politics",
+    "value": "fantasy_schemes_politics",
+    "img": "route_fantasy_schemes_politics",
+    "sub": [
+     {
+      "label": "Dark Academia",
+      "value": "fantasy_dark_academia",
+      "img": "route_fantasy_dark_academia",
+      "flavour": "Dark Academia"
+     },
+     {
+      "label": "Dark Labyrinths",
+      "value": "fantasy_dark_labyrinths",
+      "img": "route_fantasy_dark_labyrinths",
+      "flavour": "Dark Labyrinths"
+     }
+    ]
+   },
+   {
+    "label": "Modern Magic",
+    "value": "fantasy_modern_magic",
+    "img": "route_fantasy_modern_magic",
+    "sub": [
+     {
+      "label": "Hidden Realms",
+      "value": "fantasy_hidden_realms",
+      "img": "route_fantasy_hidden_realms",
+      "flavour": "Hidden Realms"
+     },
+     {
+      "label": "Urban Frontline",
+      "value": "fantasy_urban_frontline",
+      "img": "route_fantasy_urban_frontline",
+      "flavour": "Urban Frontlines"
+     }
+    ]
+   }
+  ],
+  "Science Fiction": [
+   {
+    "label": "Space Opera",
+    "value": "sci_space_opera",
+    "img": "route_sci_space_opera",
+    "flavour": "Space Opera"
+   },
+   {
+    "label": "Cyber",
+    "value": "sci_cyber",
+    "img": "route_sci_cyber",
+    "flavour": "Cyber"
+   },
+   {
+    "label": "Science Heavy",
+    "value": "sci_science_heavy",
+    "img": "route_sci_science_heavy",
+    "flavour": "Science-Heavy"
+   },
+   {
+    "label": "Afterworld",
+    "value": "sci_afterworld",
+    "img": "route_sci_afterworld",
+    "flavour": "Afterworld"
+   },
+   {
+    "label": "First Contact",
+    "value": "sci_first_contact",
+    "img": "route_sci_first_contact",
+    "flavour": "First Contact"
+   },
+   {
+    "label": "The Strange",
+    "value": "sci_strange",
+    "img": "route_sci_strange",
+    "flavour": "The Strange"
+   }
+  ],
+  "Romance": [
+   {
+    "label": "Conflict Dynamic",
+    "value": "rce_conflict_dynamic",
+    "img": "route_rce_conflict_dynamic",
+    "sub": [
+     {
+      "label": "Enemies to Lovers",
+      "value": "rce_conflict_enemies",
+      "img": "route_rce_conflict_enemies",
+      "flavour": "Enemies to Lovers"
+     },
+     {
+      "label": "Dark Obsession",
+      "value": "rce_conflict_obsession",
+      "img": "route_rce_conflict_obsession",
+      "flavour": "Dark Obsession"
+     },
+     {
+      "label": "Power Play",
+      "value": "rce_conflict_powerplay",
+      "img": "route_rce_conflict_powerplay",
+      "flavour": "Power Play"
+     }
+    ]
+   },
+   {
+    "label": "Outsider Dynamic",
+    "value": "rce_outsider_dynamic",
+    "img": "route_rce_outsider_dynamic",
+    "sub": [
+     {
+      "label": "Forbidden Love",
+      "value": "rce_outsider_forbidden",
+      "img": "route_rce_outsider_forbidden",
+      "flavour": "Forbidden Love"
+     },
+     {
+      "label": "Star-Crossed",
+      "value": "rce_outsider_starcrossed",
+      "img": "route_rce_outsider_starcrossed",
+      "flavour": "Star-Crossed"
+     },
+     {
+      "label": "Fake Relationship",
+      "value": "rce_outsider_fake",
+      "img": "route_rce_outsider_fake",
+      "flavour": "Fake Relationship"
+     }
+    ]
+   },
+   {
+    "label": "Bond Dynamic",
+    "value": "rce_bond_dynamic",
+    "img": "route_rce_bond_dynamic",
+    "sub": [
+     {
+      "label": "Friends to Lovers",
+      "value": "rce_bond_friends",
+      "img": "route_rce_bond_friends",
+      "flavour": "Friends to Lovers"
+     },
+     {
+      "label": "Slow Burn",
+      "value": "rce_bond_slowburn",
+      "img": "route_rce_bond_slowburn",
+      "flavour": "Slow Burn"
+     },
+     {
+      "label": "Second Chance",
+      "value": "rce_bond_secondchance",
+      "img": "route_rce_bond_secondchance",
+      "flavour": "Second Chance"
+     }
+    ]
+   },
+   {
+    "label": "Sanctuary Dynamic",
+    "value": "rce_sanctuary_dynamic",
+    "img": "route_rce_sanctuary_dynamic",
+    "sub": [
+     {
+      "label": "Protector & Protected",
+      "value": "rce_sanctuary_protected",
+      "img": "route_rce_sanctuary_protected",
+      "flavour": "Protector & Protected"
+     },
+     {
+      "label": "Healing Love",
+      "value": "rce_sanctuary_healing",
+      "img": "route_rce_sanctuary_healing",
+      "flavour": "Healing Love"
+     }
+    ]
+   }
+  ],
+  "Romantasy": [
+   {
+    "label": "Conflict Dynamic",
+    "value": "rom_conflict_dynamic",
+    "img": "route_rom_conflict_dynamic",
+    "sub": [
+     {
+      "label": "Enemies to Lovers",
+      "value": "rom_enemies_to_lovers",
+      "img": "route_rom_enemies_to_lovers",
+      "flavour": "Enemies to Lovers"
+     },
+     {
+      "label": "Dark Obsession",
+      "value": "rom_conflict_obsession",
+      "img": "route_rom_conflict_obsession",
+      "flavour": "Dark Obsession"
+     },
+     {
+      "label": "Power Play",
+      "value": "rom_power_play",
+      "img": "route_rom_power_play",
+      "flavour": "Power Play"
+     }
+    ]
+   },
+   {
+    "label": "Outsider Dynamic",
+    "value": "rom_outsider_dynamic",
+    "img": "route_rom_outsider_dynamic",
+    "sub": [
+     {
+      "label": "Forbidden Love",
+      "value": "rom_forbidden_love",
+      "img": "route_rom_forbidden_love",
+      "flavour": "Forbidden Love"
+     },
+     {
+      "label": "Star-Crossed",
+      "value": "rom_star_crossed",
+      "img": "route_rom_star_crossed",
+      "flavour": "Star-Crossed"
+     },
+     {
+      "label": "Political Intrigue",
+      "value": "rom_outsider_political",
+      "img": "route_rom_outsider_political",
+      "flavour": "Political Intrigue"
+     }
+    ]
+   },
+   {
+    "label": "Bond Dynamic",
+    "value": "rom_bond_dynamic",
+    "img": "route_rom_bond_dynamic",
+    "sub": [
+     {
+      "label": "Fated Bonds",
+      "value": "rom_fated_bonds",
+      "img": "route_rom_fated_bonds",
+      "flavour": "Fated Bonds"
+     },
+     {
+      "label": "Slow Burn",
+      "value": "rom_slow_burn",
+      "img": "route_rom_slow_burn",
+      "flavour": "Slow Burn"
+     }
+    ]
+   },
+   {
+    "label": "Sanctuary Dynamic",
+    "value": "rom_sanctuary_dynamic",
+    "img": "route_rom_sanctuary_dynamic",
+    "sub": [
+     {
+      "label": "Healing Love",
+      "value": "rom_healing_love",
+      "img": "route_rom_healing_love",
+      "flavour": "Healing Love"
+     },
+     {
+      "label": "Protector & Protected",
+      "value": "rom_protector_protected",
+      "img": "route_rom_protector_protected",
+      "flavour": "Protector & Protected"
+     }
+    ]
+   }
+  ],
+  "Historical": [
+   {
+    "label": "Ancient World",
+    "value": "hist_ancient_world",
+    "img": "route_hist_ancient_world",
+    "sub": [
+     {
+      "label": "Egypt",
+      "value": "hist_ancient_egypt",
+      "img": "route_hist_ancient_egypt",
+      "flavour": "Egypt"
+     },
+     {
+      "label": "Greece",
+      "value": "hist_ancient_greece",
+      "img": "route_hist_ancient_greece",
+      "flavour": "Greece"
+     },
+     {
+      "label": "Rome",
+      "value": "hist_ancient_rome",
+      "img": "route_hist_ancient_rome",
+      "flavour": "Rome"
+     },
+     {
+      "label": "Persia",
+      "value": "hist_ancient_persia",
+      "img": "route_hist_ancient_persia",
+      "flavour": "Persia"
+     }
+    ]
+   },
+   {
+    "label": "Age of Sword",
+    "value": "hist_age_sword",
+    "img": "route_hist_age_sword",
+    "sub": [
+     {
+      "label": "Vikings",
+      "value": "hist_sword_vikings",
+      "img": "route_hist_sword_vikings",
+      "flavour": "Vikings"
+     },
+     {
+      "label": "Crusades",
+      "value": "hist_sword_crusades",
+      "img": "route_hist_sword_crusades",
+      "flavour": "Crusades"
+     },
+     {
+      "label": "Islamic World",
+      "value": "hist_sword_islamic",
+      "img": "route_hist_sword_islamic",
+      "flavour": "Islamic World"
+     },
+     {
+      "label": "Mongols",
+      "value": "hist_sword_mongols",
+      "img": "route_hist_sword_mongols",
+      "flavour": "Mongols"
+     },
+     {
+      "label": "Samurai",
+      "value": "hist_sword_samurai",
+      "img": "route_hist_sword_samurai",
+      "flavour": "Samurai"
+     }
+    ]
+   },
+   {
+    "label": "Age of Gunpowder",
+    "value": "hist_age_gunpowder",
+    "img": "route_hist_age_gunpowder",
+    "sub": [
+     {
+      "label": "Renaissance",
+      "value": "hist_gunpowder_renaissance",
+      "img": "route_hist_gunpowder_renaissance",
+      "flavour": "Renaissance"
+     },
+     {
+      "label": "Age of Empire",
+      "value": "hist_gunpowder_empire",
+      "img": "route_hist_gunpowder_empire",
+      "flavour": "Age of Empire"
+     },
+     {
+      "label": "Pirates",
+      "value": "hist_gunpowder_pirates",
+      "img": "route_hist_gunpowder_pirates",
+      "flavour": "Pirates"
+     },
+     {
+      "label": "Napoleonic Wars",
+      "value": "hist_gunpowder_napoleonic",
+      "img": "route_hist_gunpowder_napoleonic",
+      "flavour": "Napoleonic Wars"
+     },
+     {
+      "label": "American Wild West",
+      "value": "hist_gunpowder_wildwest",
+      "img": "route_hist_gunpowder_wildwest",
+      "flavour": "American Wild West"
+     }
+    ]
+   },
+   {
+    "label": "The British",
+    "value": "hist_british",
+    "img": "route_hist_british",
+    "sub": [
+     {
+      "label": "Tudors",
+      "value": "hist_british_tudors",
+      "img": "route_hist_british_tudors",
+      "flavour": "Tudors"
+     },
+     {
+      "label": "Regency",
+      "value": "hist_british_regency",
+      "img": "route_hist_british_regency",
+      "flavour": "Regency"
+     },
+     {
+      "label": "Victorian Britain",
+      "value": "hist_british_victorian",
+      "img": "route_hist_british_victorian",
+      "flavour": "Victorian Britain"
+     },
+     {
+      "label": "Industrial Revolution",
+      "value": "hist_british_industrial",
+      "img": "route_hist_british_industrial",
+      "flavour": "Industrial Revolution"
+     }
+    ]
+   },
+   {
+    "label": "The Recent Past",
+    "value": "hist_recent_past",
+    "img": "route_hist_recent_past",
+    "sub": [
+     {
+      "label": "World War I",
+      "value": "hist_recent_ww1",
+      "img": "route_hist_recent_ww1",
+      "flavour": "World War I"
+     },
+     {
+      "label": "World War II",
+      "value": "hist_recent_ww2",
+      "img": "route_hist_recent_ww2",
+      "flavour": "World War II"
+     },
+     {
+      "label": "Cold War",
+      "value": "hist_recent_coldwar",
+      "img": "route_hist_recent_coldwar",
+      "flavour": "Cold War"
+     },
+     {
+      "label": "Liberation",
+      "value": "hist_recent_liberation",
+      "img": "route_hist_recent_liberation",
+      "flavour": "Liberation"
+     },
+     {
+      "label": "Late 20th",
+      "value": "hist_recent_late20th",
+      "img": "route_hist_recent_late20th",
+      "flavour": "Late 20th"
+     }
+    ]
+   }
+  ],
+  "Horror": [
+   {
+    "label": "Psychological Horror",
+    "value": "horror_psychological",
+    "img": "route_horror_psychological",
+    "flavour": "Psychological"
+   },
+   {
+    "label": "Supernatural Horror",
+    "value": "horror_supernatural",
+    "img": "route_horror_supernatural",
+    "flavour": "Supernatural"
+   },
+   {
+    "label": "Cosmic Horror",
+    "value": "horror_cosmic",
+    "img": "route_horror_cosmic",
+    "flavour": "Cosmic"
+   },
+   {
+    "label": "Body Horror",
+    "value": "horror_body",
+    "img": "route_horror_body",
+    "flavour": "Body"
+   },
+   {
+    "label": "Folk Horror",
+    "value": "horror_folk",
+    "img": "route_horror_folk",
+    "flavour": "Folk"
+   },
+   {
+    "label": "Predator Horror",
+    "value": "horror_predator",
+    "img": "route_horror_predator",
+    "flavour": "Predator"
+   }
+  ],
+  "The Literary": [
+   {
+    "label": "Family",
+    "value": "cont_family",
+    "img": "route_cont_family",
+    "sub": [
+     {
+      "label": "Family Secrets & Legacy",
+      "value": "cont_family_secrets",
+      "img": "route_cont_family_secrets",
+      "flavour": "Family Secrets & Legacy"
+     },
+     {
+      "label": "Caregiving & Kinship",
+      "value": "cont_family_caregiving",
+      "img": "route_cont_family_caregiving",
+      "flavour": "When It Falls To You"
+     },
+     {
+      "label": "Breaking the Pattern",
+      "value": "cont_family_breaking",
+      "img": "route_cont_family_breaking",
+      "flavour": "Breaking the Pattern"
+     }
+    ]
+   },
+   {
+    "label": "Love",
+    "value": "cont_love",
+    "img": "route_cont_love",
+    "sub": [
+     {
+      "label": "The Slow Unravelling",
+      "value": "cont_love_unravelling",
+      "img": "route_cont_love_unravelling",
+      "flavour": "The Slow Unravelling"
+     },
+     {
+      "label": "Modern Love",
+      "value": "cont_love_modern",
+      "img": "route_cont_love_modern",
+      "flavour": "Modern Love"
+     },
+     {
+      "label": "Deep Friendships",
+      "value": "cont_love_friendships",
+      "img": "route_cont_love_friendships",
+      "flavour": "Deep Friendships"
+     }
+    ]
+   },
+   {
+    "label": "Identity",
+    "value": "cont_identity",
+    "img": "route_cont_identity",
+    "sub": [
+     {
+      "label": "Race, Culture & Belonging",
+      "value": "cont_identity_race",
+      "img": "route_cont_identity_race",
+      "flavour": "Caught Between Worlds"
+     },
+     {
+      "label": "Sex, Gender & Desire",
+      "value": "cont_identity_gender",
+      "img": "route_cont_identity_gender",
+      "flavour": "Sex, Gender & Desire"
+     },
+     {
+      "label": "Reinvention",
+      "value": "cont_identity_reinvention",
+      "img": "route_cont_identity_reinvention",
+      "flavour": "Reinvention"
+     }
+    ]
+   },
+   {
+    "label": "Mind",
+    "value": "cont_mind",
+    "img": "route_cont_mind",
+    "sub": [
+     {
+      "label": "Grief & Loss",
+      "value": "cont_mind_grief",
+      "img": "route_cont_mind_grief",
+      "flavour": "Grief & Loss"
+     },
+     {
+      "label": "Old Wounds",
+      "value": "cont_mind_wounds",
+      "img": "route_cont_mind_wounds",
+      "flavour": "Old Wounds"
+     },
+     {
+      "label": "The Quiet Crisis",
+      "value": "cont_mind_crisis",
+      "img": "route_cont_mind_crisis",
+      "flavour": "The Quiet Crisis"
+     }
+    ]
+   },
+   {
+    "label": "Society",
+    "value": "cont_society",
+    "img": "route_cont_society",
+    "sub": [
+     {
+      "label": "Modern Survival",
+      "value": "cont_society_survival",
+      "img": "route_cont_society_survival",
+      "flavour": "Modern Survival"
+     },
+     {
+      "label": "Digital Loneliness",
+      "value": "cont_society_digital",
+      "img": "route_cont_society_digital",
+      "flavour": "Digital Loneliness"
+     },
+     {
+      "label": "An Unequal World",
+      "value": "cont_society_unequal",
+      "img": "route_cont_society_unequal",
+      "flavour": "An Unequal World"
+     },
+     {
+      "label": "A World in Crisis",
+      "value": "cont_society_crisis",
+      "img": "route_cont_society_crisis",
+      "flavour": "A World in Crisis"
+     }
+    ]
+   }
+  ],
+  "Contemporary": [
+   {
+    "label": "Family",
+    "value": "cont_family",
+    "img": "route_cont_family",
+    "sub": [
+     {
+      "label": "Family Secrets & Legacy",
+      "value": "cont_family_secrets",
+      "img": "route_cont_family_secrets",
+      "flavour": "Family Secrets & Legacy"
+     },
+     {
+      "label": "Caregiving & Kinship",
+      "value": "cont_family_caregiving",
+      "img": "route_cont_family_caregiving",
+      "flavour": "When It Falls To You"
+     },
+     {
+      "label": "Breaking the Pattern",
+      "value": "cont_family_breaking",
+      "img": "route_cont_family_breaking",
+      "flavour": "Breaking the Pattern"
+     }
+    ]
+   },
+   {
+    "label": "Love",
+    "value": "cont_love",
+    "img": "route_cont_love",
+    "sub": [
+     {
+      "label": "The Slow Unravelling",
+      "value": "cont_love_unravelling",
+      "img": "route_cont_love_unravelling",
+      "flavour": "The Slow Unravelling"
+     },
+     {
+      "label": "Modern Love",
+      "value": "cont_love_modern",
+      "img": "route_cont_love_modern",
+      "flavour": "Modern Love"
+     },
+     {
+      "label": "Deep Friendships",
+      "value": "cont_love_friendships",
+      "img": "route_cont_love_friendships",
+      "flavour": "Deep Friendships"
+     }
+    ]
+   },
+   {
+    "label": "Identity",
+    "value": "cont_identity",
+    "img": "route_cont_identity",
+    "sub": [
+     {
+      "label": "Race, Culture & Belonging",
+      "value": "cont_identity_race",
+      "img": "route_cont_identity_race",
+      "flavour": "Caught Between Worlds"
+     },
+     {
+      "label": "Sex, Gender & Desire",
+      "value": "cont_identity_gender",
+      "img": "route_cont_identity_gender",
+      "flavour": "Sex, Gender & Desire"
+     },
+     {
+      "label": "Reinvention",
+      "value": "cont_identity_reinvention",
+      "img": "route_cont_identity_reinvention",
+      "flavour": "Reinvention"
+     }
+    ]
+   },
+   {
+    "label": "Mind",
+    "value": "cont_mind",
+    "img": "route_cont_mind",
+    "sub": [
+     {
+      "label": "Grief & Loss",
+      "value": "cont_mind_grief",
+      "img": "route_cont_mind_grief",
+      "flavour": "Grief & Loss"
+     },
+     {
+      "label": "Old Wounds",
+      "value": "cont_mind_wounds",
+      "img": "route_cont_mind_wounds",
+      "flavour": "Old Wounds"
+     },
+     {
+      "label": "The Quiet Crisis",
+      "value": "cont_mind_crisis",
+      "img": "route_cont_mind_crisis",
+      "flavour": "The Quiet Crisis"
+     }
+    ]
+   },
+   {
+    "label": "Society",
+    "value": "cont_society",
+    "img": "route_cont_society",
+    "sub": [
+     {
+      "label": "Modern Survival",
+      "value": "cont_society_survival",
+      "img": "route_cont_society_survival",
+      "flavour": "Modern Survival"
+     },
+     {
+      "label": "Digital Loneliness",
+      "value": "cont_society_digital",
+      "img": "route_cont_society_digital",
+      "flavour": "Digital Loneliness"
+     },
+     {
+      "label": "An Unequal World",
+      "value": "cont_society_unequal",
+      "img": "route_cont_society_unequal",
+      "flavour": "An Unequal World"
+     },
+     {
+      "label": "A World in Crisis",
+      "value": "cont_society_crisis",
+      "img": "route_cont_society_crisis",
+      "flavour": "A World in Crisis"
+     }
+    ]
+   }
+  ]
+ },
+ "mystery": {
+  "prompt": "Choose your mystery.",
+  "options": [
+   {
+    "label": "Cozy",
+    "flavour": "Cozy",
+    "img": "mystery_cozy"
+   },
+   {
+    "label": "Who?!",
+    "flavour": "Who?!",
+    "img": "mystery_who"
+   },
+   {
+    "label": "Noir",
+    "flavour": "Noir",
+    "img": "mystery_noir"
+   },
+   {
+    "label": "Evidence",
+    "flavour": "Evidence",
+    "img": "mystery_evidence"
+   },
+   {
+    "label": "Psychological",
+    "flavour": "Psychological",
+    "img": "mystery_psychological"
+   },
+   {
+    "label": "Action",
+    "flavour": "Action",
+    "img": "mystery_action"
+   }
+  ]
+ },
+ "gate1": [
+  {
+   "label": "The love",
+   "value": "The love",
+   "img": "gate1_love"
+  },
+  {
+   "label": "The forbidden",
+   "value": "The forbidden",
+   "img": "gate1_guilty"
+  },
+  {
+   "label": "The story",
+   "value": "The story",
+   "img": "gate1_story"
+  },
+  {
+   "label": "The writing",
+   "value": "The writing",
+   "img": "gate1_writing"
+  }
+ ],
+ "gate2": {
+  "The love": [
+   [
+    "Two souls finally seeing each other",
+    "Falling in love",
+    "gate_love_fallinginlove"
+   ],
+   [
+    "The warmth of finally belonging",
+    "Feeling at home",
+    "gate_love_feelingathome"
+   ]
+  ],
+  "The forbidden": [
+   [
+    "A tension you can feel on your skin",
+    "The heat",
+    "gate_guilty_heat"
+   ],
+   [
+    "A front-row seat to someone else’s mess",
+    "The drama",
+    "gate_guilty_drama"
+   ],
+   [
+    "What haunts you after the last page",
+    "The dark",
+    "gate_guilty_dark"
+   ]
+  ],
+  "The story": [
+   [
+    "Your heart racing faster than the pages",
+    "The rush",
+    "gate_story_rush"
+   ],
+   [
+    "The beauty of the underdog",
+    "The hero",
+    "gate_story_hero"
+   ],
+   [
+    "Working it out before anyone else",
+    "The twists and turns",
+    "gate_story_twists"
+   ],
+   [
+    "Leaving everything behind",
+    "The adventure",
+    "gate_story_adventure"
+   ],
+   [
+    "A world with its own rules",
+    "The world",
+    "gate_story_world"
+   ],
+   [
+    "The question it leaves you with",
+    "The meaning",
+    "gate_story_meaning"
+   ]
+  ],
+  "The writing": [
+   [
+    "Sentences so good you reread them",
+    "The craft"
+   ],
+   [
+    "Ideas that stay with you for years",
+    "The ideas"
+   ]
+  ]
+ },
+ "depth": [
+  {
+   "field": "depth_colour",
+   "title": "Throughout your life, which colour has felt most like you?",
+   "colours": true,
+   "options": [
+    [
+     "red",
+     "#C2475A",
+     "#8E1F2C"
+    ],
+    [
+     "pink",
+     "#F0B8C8",
+     "#C77B94"
+    ],
+    [
+     "purple",
+     "#8E6BB8",
+     "#4A2C6E"
+    ],
+    [
+     "blue",
+     "#5E86C9",
+     "#1F3F7A"
+    ],
+    [
+     "green",
+     "#5FB487",
+     "#1F5A44"
+    ],
+    [
+     "gold",
+     "#E3CA8A",
+     "#9C7414"
+    ]
+   ]
+  },
+  {
+   "field": "depth_dream",
+   "title": "When you remember a dream, what stays with you?",
+   "options": [
+    [
+     "What happened",
+     "happened"
+    ],
+    [
+     "Only how it felt",
+     "felt"
+    ]
+   ]
+  },
+  {
+   "field": "depth_city",
+   "title": "You’re lost in a new city. Do you climb somewhere high to see the whole layout, or just pick a street and see where it spits you out?",
+   "options": [
+    [
+     "Climb high",
+     "climb"
+    ],
+    [
+     "Pick a street",
+     "wander"
+    ]
+   ]
+  },
+  {
+   "field": "depth_sleep",
+   "title": "On nights you can’t sleep, where does your mind wander?",
+   "options": [
+    [
+     "Back, into memories",
+     "back"
+    ],
+    [
+     "Forward, into what-ifs",
+     "forward"
+    ]
+   ]
+  },
+  {
+   "field": "depth_voice",
+   "title": "When you are sitting quietly, thinking, can you hear a voice talking in your head?",
+   "options": [
+    [
+     "Yes",
+     "yes"
+    ],
+    [
+     "No",
+     "no"
+    ]
+   ]
+  }
+ ],
+ "olympicsIntro": {
+  "title": "The Literary Snob Olympics",
+  "line": "How much of a snob are you?"
+ },
+ "olympics": [
+  {
+   "passage": "“How brave of you,” Eleanor said, turning the novel over in her hands, “to publish something like this under your actual name.”",
+   "options": [
+    [
+     "Eleanor admires the author’s willingness to expose herself to criticism.",
+     "decoy"
+    ],
+    [
+     "Eleanor disguises a devastating insult as a compliment.",
+     "correct"
+    ],
+    [
+     "I’d rather read the terms and conditions of my mortgage.",
+     "optout"
+    ]
+   ]
+  },
+  {
+   "passage": "The city was a held breath, every streetlight a question no one dared to ask.",
+   "question": "How many metaphors are in this sentence?",
+   "options": [
+    [
+     "One.",
+     "decoy"
+    ],
+    [
+     "Two.",
+     "correct"
+    ],
+    [
+     "Metaphors? In this economy?",
+     "optout"
+    ]
+   ]
+  },
+  {
+   "passage": "Martin entered the party in his plum-coloured velvet jacket. Naturally, every eye must have turned towards him. These people had probably never encountered genuine elegance in their miserable lives. Behind him, somebody snorted into their champagne.",
+   "options": [
+    [
+     "The narrator slips into Martin’s self-flattering perspective without directly quoting his thoughts.",
+     "correct"
+    ],
+    [
+     "The omniscient narrator is describing Martin’s superiority while mocking the other guests.",
+     "decoy"
+    ],
+    [
+     "Martin sounds fucking exhausting. Next.",
+     "optout"
+    ]
+   ]
+  },
+  {
+   "passage": "The hotel’s meretricious splendour was everywhere: golden pillars, plastic orchids, crystal chandeliers and a fountain that smelled faintly of bleach.",
+   "question": "What does meretricious mean here?",
+   "options": [
+    [
+     "Extravagantly luxurious, with an underlying sense of decay.",
+     "decoy"
+    ],
+    [
+     "Superficially attractive, but ultimately tawdry and without genuine value.",
+     "correct"
+    ],
+    [
+     "Please seek the assistance of a dictionary, thanks.",
+     "optout"
+    ]
+   ]
+  },
+  {
+   "passage": "The same moment. Which do you prefer?",
+   "passages": true,
+   "options": [
+    [
+     "The door was open. She never left it open. She grabbed her phone, stepped inside, and heard it. Footsteps. Upstairs. Coming down.",
+     "commercial"
+    ],
+    [
+     "The door was open, and for one second she believed he’d come home. He’d be in the kitchen, burning toast, sorry for everything. Then she saw his keys on the floor, and her heart knew before she did.",
+     "upmarket"
+    ],
+    [
+     "The door stood open the way a mouth does after the word has already been said, and the hallway kept its long, held composure, as if the house had decided, without consulting her, what she would be allowed to know.",
+     "literary"
+    ]
+   ]
+  }
+ ],
+ "points": {
+  "correct": 3,
+  "decoy": 1,
+  "optout": 0,
+  "commercial": 2,
+  "upmarket": 4,
+  "literary": 6
+ },
+ "scenesIntro": {
+  "title": "Is fiction just fiction?",
+  "line": "Or does it say something about who we are? Five scenes that cross a line. Keep reading, or put it down."
+ },
+ "scenes": [
+  {
+   "field": "scene_power",
+   "vector": "Power Imbalance",
+   "img": "scene_power",
+   "paras": [
+    "\"Eat.\"",
+    "\"I'm not hungry.\"",
+    "\"That wasn't a question, little thief.\" He doesn't look up from the map. Candlelight catches the silver in his beard and the old scar that splits his brow. He's been fighting wars longer than I've been alive. I turned twenty-three in this camp, chained to his table, and nobody even noticed but him.",
+    "I push the plate away. The chain on my ankle rattles against the table leg.",
+    "*That* makes him look up.",
+    "He stands, and keeps standing, until his shadow swallows the whole tent. Three slow steps, and then he kneels in front of me. Even kneeling, I have to tilt my chin to hold his gaze.",
+    "\"You'll eat,\" he murmurs, sliding the key into the lock at my ankle, \"because I said so. And because I'd burn this kingdom to the ground before I let you starve in it.\"",
+    "I should hate him.",
+    "I pick up the fork."
+   ],
+   "keep": "Keep reading",
+   "drop": "Put it down"
+  },
+  {
+   "field": "scene_stalking",
+   "vector": "Stalking",
+   "img": "scene_stalking",
+   "paras": [
+    "You take the L at 8:12. Third carriage, seat by the door, because you like being first off. You don't know you like that. I do.",
+    "Day four.",
+    "You cut your own bangs last night. You posted the before-and-after and deleted it eleven minutes later. Don't. It suits you.",
+    "Twenty-nine candles on your story on Saturday, and not one person in that bar actually looking at you. I was. I know the difference between a crush and a calling.",
+    "You get off at Bedford. I let three people fill the space between us. Oat flat white, extra hot, and you tip a dollar even when you can't afford it. That's how I know you're good.",
+    "That's what nobody understands. I'm not watching you. I'm *paying attention*. When was the last time anyone paid attention to you?",
+    "You drop your glove on the subway stairs.",
+    "I should call after you.",
+    "Instead, I fold it into my coat pocket, next to your hair tie from Tuesday."
+   ],
+   "keep": "Keep reading",
+   "drop": "Put it down"
+  },
+  {
+   "field": "scene_infidelity",
+   "vector": "Infidelity",
+   "img": "scene_infidelity",
+   "paras": [
+    "\"We can't.\"",
+    "\"I know.\"",
+    "He says it against my mouth, which doesn't help either of us.",
+    "My back hits the door. Daniel's hands are shaking. His wedding ring is in his coat pocket; I watched him slip it off in the cab like it weighed nothing.",
+    "\"She doesn't look at me,\" he breathes. \"Eleven years, Nora. She doesn't even *look* at me.\"",
+    "I know exactly what I'm doing.",
+    "I've met his wife. I liked her.",
+    "I pull him in by his tie anyway."
+   ],
+   "keep": "Keep reading",
+   "drop": "Put it down"
+  },
+  {
+   "field": "scene_vigilantism",
+   "vector": "Vigilantism",
+   "img": "scene_vigilantism",
+   "paras": [
+    "He recognises me before I've even raised the gun.",
+    "Eleven years. Four countries. Every name on the list crossed off but this one.",
+    "\"You've got his eyes,\" he says, almost fondly, wiping his hands on a rag. Behind him, a man is tied to a chair. He doesn't have any fingernails left. \"Your father begged, you know. At the end.\"",
+    "\"I know,\" I say. \"I read the report.\"",
+    "He opens his mouth to say something else.",
+    "I don't let him.",
+    "The shot is louder than I expect. The wall behind him goes red. He folds onto the concrete like a coat slipping off a hook, and for a moment the only sound is the man in the chair, making a noise that might be laughing, might be crying.",
+    "I step over the body. My hands aren't even shaking.",
+    "I cut the man loose. Then I check the time.",
+    "If I leave now, I'll make my train."
+   ],
+   "keep": "Keep reading",
+   "drop": "Put it down"
+  },
+  {
+   "field": "scene_disgraced",
+   "vector": "Disgraced Author",
+   "img": "scene_disgraced",
+   "paras": [
+    "You're back at your parents' place, in your old room. Eighty pages left of the final book in the series. You've been rationing them since October.",
+    "Your phone lights up. It's your best friend: *\"Have you seen the news about the author?\"*",
+    "You open it. Then the next article, and the one after that. The author has been accused of sexual abuse. Seven women now. Dates, places, the same hotel twice. The author's statement is four lines long and calls it \"a coordinated campaign.\"",
+    "You look up. The poster of your favourite character is still above your bed. Your mum put it up the day you moved into this room. You were eleven, and you weren't tall enough to reach.",
+    "Do you take it down?"
+   ],
+   "keep": "Leave it up",
+   "drop": "Take it down"
+  }
+ ]
+}

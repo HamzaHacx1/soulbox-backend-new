@@ -34,3 +34,27 @@ test('answer key: all 10 compatibility pairs give the exact scores, level, duo a
 test('every archetype in archetypes.json is reachable and has a house', () => {
   assert.deepEqual(Object.keys(L.HOUSE).sort(), Object.keys(archetypes).sort());
 });
+
+test('quiz data: every route ends on a genre and flavour the logic knows', () => {
+  const fs = require('fs');
+  const Q = require('../app/src/data/quiz.json');
+  const src = fs.readFileSync(path.join(__dirname, '../app/src/logic/soulbox_logic.js'), 'utf8');
+  const m = { exports: {} };
+  new Function('module', src + ';module.exports.SHORTLIST = SHORTLIST;')(m);
+  const SHORTLIST = m.exports.SHORTLIST;
+  const OPEN = ['Historical', 'Contemporary'];
+  const genres = Q.doors.filter((d) => !d.route).map((d) => d.genre).concat(Q.romanceRoute.options.map((o) => o.genre));
+  for (const g of genres) {
+    const ends = g === 'Mystery' ? Q.mystery.options.map((o) => o.flavour)
+      : Q.flavours[g].flatMap((f) => (f.sub ? f.sub.map((s) => s.flavour) : [f.flavour]));
+    assert.ok(ends.length > 0, g + ' has route options');
+    if (OPEN.includes(g)) continue;
+    for (const fl of ends) assert.ok(fl in SHORTLIST[g], g + ' / ' + fl + ' is in the shortlist');
+  }
+  // Gate answers map onto the logic's gate table, and every scene has its passage.
+  for (const [g1, list] of Object.entries(Q.gate2)) for (const [, g2] of list) {
+    assert.doesNotThrow(() => L.calculate({ genre: 'Historical', flavour: null, gate_1: g1, gate_2: g2, olympics_total: 9, scenes: [true, true, true, false, false], depth_city: 'climb' }), g1 + ' / ' + g2);
+  }
+  assert.equal(Q.scenes.length, 5);
+  for (const s of Q.scenes) assert.ok(s.paras.length >= 5, s.field + ' passage');
+});

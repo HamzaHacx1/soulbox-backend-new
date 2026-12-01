@@ -1,0 +1,26 @@
+---
+// Interim results page for the preview: shows the calculated result. Replaced by the six-slide results story (pack 08–10).
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/paths.js';
+---
+<Base title="SoulBox · Your results" description="Your SoulBox reading.">
+  <div class="screen" style="padding:60px 26px;text-align:center">
+    <div class="kick">YOUR SOUL RESULTS</div>
+    <h1 id="r-name" style="font-weight:600;font-size:36px;color:var(--cream-bright);margin-top:18px"></h1>
+    <p id="r-meta" style="font-family:var(--sans);font-size:13px;letter-spacing:1.5px;color:var(--gold);margin-top:10px"></p>
+    <p id="r-more" style="font-style:italic;font-size:19px;color:var(--cream-soft);margin-top:22px;line-height:1.4"></p>
+    <a class="btn2" style="margin-top:40px" href={url('quiz')}>Take it again</a>
+  </div>
+  <script>
+    import { url } from '../lib/paths.js';
+    let r = null;
+    try { r = JSON.parse(localStorage.getItem('soulbox.reading')); } catch (_) {}
+    if (!r) location.replace(url('quiz'));
+    else {
+      const x = r.result;
+      document.getElementById('r-name')!.textContent = x.name;
+      document.getElementById('r-meta')!.textContent = 'HOUSE OF ' + x.house.toUpperCase();
+      document.getElementById('r-more')!.textContent = 'Grade ' + x.grade + ' · ' + x.grade_name + ' · ' + x.stance + ' · ' + x.character;
+    }
+  </script>
+</Base>

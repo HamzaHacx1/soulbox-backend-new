@@ -452,7 +452,9 @@ router.post("/mailchimp-subscribe", async (req, res) => {
 // ──────────────────────────────────────────────────────────────
 
 router.get("/debug-sheets", async (req, res) => {
-  const DEBUG_KEY = process.env.DEBUG_SHEETS_KEY || "test123";
+  // No fallback password: without DEBUG_SHEETS_KEY set (long and random), this route doesn't exist.
+  const DEBUG_KEY = process.env.DEBUG_SHEETS_KEY;
+  if (!DEBUG_KEY || DEBUG_KEY.length < 24) return res.status(404).json({ ok: false });
   const logs = [];
   const fatal = (msg) => logs.push({ level: "fatal", msg });
   const info = (msg) => logs.push({ level: "info", msg });

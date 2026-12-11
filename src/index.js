@@ -34,9 +34,4 @@ app.use("/api", apiRoutes);
 
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
-  console.log("API_KEY:", process.env.WEBFLOW_API_KEY ? "****" : "not set");
-  console.log(
-    "COLLECTION_ID:",
-    process.env.WEBFLOW_COLLECTION_ID || "undefined"
-  );
 });

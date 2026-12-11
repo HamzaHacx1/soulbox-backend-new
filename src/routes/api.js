@@ -4,11 +4,9 @@ require("dotenv").config();
 const submissionService = require("../services/submission");
 const { computeResults } = require("../services/results");
 const { buildSeptemberCheckout } = require("../services/september-checkout");
-const webflowService = require("../services/webflow");
 const createStripeClient = require("stripe");
 const mailchimp = require("@mailchimp/mailchimp_marketing");
-const fetch = require("node-fetch");
-const sharp = require("sharp");
+const { siteFor } = require("../services/gift");
 
 const stripe = process.env.STRIPE_SECRET_KEY
   ? createStripeClient(process.env.STRIPE_SECRET_KEY)
@@ -21,29 +19,6 @@ if (process.env.MAILCHIMP_API_KEY) {
     server: process.env.MAILCHIMP_API_KEY.split("-")[1],
   });
 }
-const PLANS = {
-  monthly: {
-    type: "inline",
-    mode: "subscription",
-  },
-
-  bimonthly: {
-    type: "price",
-    priceId: "price_1SgpfCFHbt8VjRVzdlSvDSTn",
-    mode: "subscription",
-  },
-
-  onetime: {
-    type: "price",
-    priceId: "price_1TNGhUFHbt8VjRVzm009FdTn",
-    mode: "payment",
-  },
-
-  report: {
-    type: "inline",
-    mode: "payment",
-  },
-};
 // ──────────────────────────────────────────────────────────────
 // Arc calculation function (unchanged)
 // ──────────────────────────────────────────────────────────────
@@ -241,7 +216,7 @@ router.post("/calculate-arc", async (req, res) => {
     res.json(arc);
   } catch (error) {
     console.error("[API] Error calculating arc:", error);
-    res.status(500).json({ ok: false, error: error.message });
+    res.status(500).json({ ok: false, error: "Something went wrong. Please try again." });
   }
 });
 
@@ -260,7 +235,7 @@ router.post("/submit", async (req, res) => {
     res.json({ ok: true, result });
   } catch (error) {
     console.error("Submission failed:", error);
-    res.status(500).json({ ok: false, error: error.message });
+    res.status(500).json({ ok: false, error: "Something went wrong. Please try again." });
   }
 });
 
@@ -269,155 +244,47 @@ router.post("/calculate-results", (req, res) => {
     res.json({ ok: true, result: computeResults(req.body?.quizState || req.body || {}) });
   } catch (error) {
     console.error("Result calculation failed:", error);
-    res.status(500).json({ ok: false, error: error.message });
+    res.status(500).json({ ok: false, error: "Something went wrong. Please try again." });
   }
 });
 
-const RESULT_IMAGE_HOSTS = new Set([
-  "cdn.prod.website-files.com",
-  "s3.amazonaws.com",
-]);
-
-router.get("/result-image", async (req, res) => {
-  try {
-    const sourceUrl = new URL(req.query.url);
-    if (sourceUrl.protocol !== "https:" || !RESULT_IMAGE_HOSTS.has(sourceUrl.hostname)) {
-      return res.status(400).json({ ok: false, error: "Unsupported image source" });
-    }
-
-    const response = await fetch(sourceUrl.toString(), { size: 25 * 1024 * 1024 });
-    if (!response.ok) {
-      return res.status(502).json({ ok: false, error: "Unable to fetch result image" });
-    }
-
-    const source = await response.buffer();
-    const requestedName = String(req.query.name || "soulbox-result.jpg")
-      .replace(/[^a-zA-Z0-9._-]/g, "_");
-    const wantsPng = requestedName.toLowerCase().endsWith(".png");
-    const image = sharp(source, { failOn: "warning" }).rotate();
-    const output = wantsPng
-      ? await image.png({ compressionLevel: 9 }).toBuffer()
-      : await image.jpeg({ quality: 92, mozjpeg: true }).toBuffer();
-
-    res.set({
-      "Content-Type": wantsPng ? "image/png" : "image/jpeg",
-      "Content-Disposition": `attachment; filename="${requestedName}"`,
-      "Cache-Control": "public, max-age=86400, s-maxage=604800",
-      "X-Content-Type-Options": "nosniff",
-    });
-    return res.send(output);
-  } catch (error) {
-    console.error("Result image cleanup failed:", error);
-    return res.status(500).json({ ok: false, error: "Unable to prepare result image" });
-  }
-});
-
-router.get("/soul-report/:arcLabel", async (req, res) => {
-  try {
-    const { arcLabel } = req.params;
-    const report = await webflowService.getSoulReport(arcLabel);
-    res.json(report);
-  } catch (error) {
-    console.error("Error fetching soul report:", error);
-    res.status(500).json({ ok: false, error: error.message });
-  }
-});
-
+// Soul Report, $29 (the live /soul-report-sales page). The September offers are built in september-checkout.js.
 router.post("/create-checkout-session", async (req, res) => {
   try {
-    if (!stripe) {
-      return res.status(500).json({
-        error: "Stripe is not configured. Set STRIPE_SECRET_KEY in Vercel.",
-      });
-    }
-
+    if (!stripe) return res.status(500).json({ error: "Checkout is not configured." });
     const { plan, email, submission } = req.body;
-
     const septemberCheckout = buildSeptemberCheckout({ plan, email, submission, origin: req.headers.origin });
     if (septemberCheckout) {
       const session = await stripe.checkout.sessions.create(septemberCheckout);
       return res.json({ id: session.id, url: session.url });
     }
-
-    if (!PLANS[plan]) {
-      return res.status(400).json({ error: "Invalid plan" });
-    }
-
-    const config = PLANS[plan];
-    let line_items;
-
-    // 🔁 INLINE PRICES
-    if (config.type === "inline") {
-      // Monthly subscription
-      if (plan === "monthly") {
-        line_items = [
-          {
-            price_data: {
-              currency: "gbp",
-              product_data: {
-                name: "SoulBox — Monthly Journey",
-              },
-              unit_amount: 5500,
-              recurring: { interval: "month" },
-            },
-            quantity: 1,
-          },
-        ];
-      }
-
-      // Soul Report — one-time USD
-      if (plan === "report") {
-        line_items = [
-          {
-            price_data: {
-              currency: "usd",
-              product_data: {
-                name: "Soul Report",
-                description:
-                  "A personalized, curator-written Soul Report delivered by email.",
-              },
-              unit_amount: 2900, // $29.00
-            },
-            quantity: 1,
-          },
-        ];
-      }
-    }
-
-    // 🔐 PRICE ID PLANS
-    if (config.type === "price") {
-      line_items = [
-        {
-          price: config.priceId,
-          quantity: 1,
-        },
-      ];
-    }
-
-    const origin = req.headers.origin;
-
+    if (plan !== "report") return res.status(400).json({ error: "Invalid plan" });
+    const site = siteFor(req.headers.origin); // only our own sites, never an address the request claims
     const session = await stripe.checkout.sessions.create({
       ...(email && { customer_email: email }),
-      mode: config.mode,
-      line_items,
-      success_url: `${origin}/thank-you-purchase?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/triad-reveal`,
-      metadata: {
-        plan,
-        ...(submission && { submissionId: submission.id || "local" }),
-      },
+      mode: "payment",
+      line_items: [{
+        price_data: {
+          currency: "usd",
+          product_data: { name: "Soul Report", description: "A personalized, curator-written Soul Report delivered by email." },
+          unit_amount: 2900,
+        },
+        quantity: 1,
+      }],
+      success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`, // was /thank-you-purchase, which doesn't exist
+      cancel_url: `${site}/triad-reveal`,
+      metadata: { plan, ...(submission && { submissionId: submission.id || "local" }) },
     });
-
     res.json({ id: session.id });
   } catch (err) {
     console.error("Stripe error:", err);
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: "Something went wrong. Please try again." });
   }
 });
 
 router.post("/mailchimp-subscribe", async (req, res) => {
   try {
-    const { email, tags = ["Waitlist"] } = req.body;
+    const { email } = req.body;
     if (!process.env.MAILCHIMP_API_KEY) {
       throw new Error("Mailchimp API key is not configured");
     }
@@ -432,16 +299,15 @@ router.post("/mailchimp-subscribe", async (req, res) => {
       process.env.MAILCHIMP_AUDIENCE_ID,
       {
         email_address: email,
-        status: "subscribed",
-        tags,
+        status: "pending", // Mailchimp emails them to confirm; nobody can subscribe someone else
+        tags: ["Waitlist"],
       }
     );
     res.json({ ok: true, id: response.id });
   } catch (error) {
+    if (error.response?.body?.title === "Member Exists") return res.json({ ok: true }); // already on the list
     console.error("Mailchimp error:", error);
-    res
-      .status(500)
-      .json({ ok: false, error: error.response?.body?.title || error.message });
+    res.status(500).json({ ok: false, error: "Something went wrong. Please try again." });
   }
 });
 

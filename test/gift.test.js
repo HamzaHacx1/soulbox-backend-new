@@ -115,7 +115,9 @@ test('the source tag and A/B variant are cleaned before saving', () => {
 test("payments from the client's Payment Link are matched by client_reference_id", () => {
   const id = "3b5af68e-e832-4ce3-bab7-fb37f59d0357";
   const gifts = require("../src/services/gift");
-  assert.equal(gifts.giftIdOf({ payment_link: "plink_1", client_reference_id: id.toUpperCase() }), id);
+  assert.equal(gifts.giftIdOf({ payment_link: "plink_1", client_reference_id: id.toUpperCase(), amount_subtotal: 4500 }), id);
+  assert.equal(gifts.giftIdOf({ payment_link: "plink_cheap", client_reference_id: id, amount_subtotal: 100 }), null); // a cheaper link
+  assert.equal(gifts.giftIdOf({ payment_link: "plink_1", client_reference_id: id }), null); // amount unknown
   assert.equal(gifts.giftIdOf({ metadata: { plan: "gift_box", gift_id: id } }), id);
   assert.equal(gifts.giftIdOf({ client_reference_id: id }), null); // not from a Payment Link
   assert.equal(gifts.giftIdOf({ payment_link: "plink_1", client_reference_id: "abc" }), null);

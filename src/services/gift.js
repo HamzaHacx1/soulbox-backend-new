@@ -250,7 +250,11 @@ function paidUpdateFromSession(session) {
 // client's Stripe Payment Link carries it as client_reference_id (added by the gift page).
 function giftIdOf(session) {
   if (session?.metadata?.plan === "gift_box" && UUID.test(session.metadata.gift_id || "")) return session.metadata.gift_id.toLowerCase();
-  if (session?.payment_link && UUID.test(session.client_reference_id || "")) return session.client_reference_id.toLowerCase();
+  // A Payment Link session only counts if it was for at least the gift's price (before discounts): any other link
+  // of the same Stripe account could carry a gift's id in client_reference_id.
+  if (session?.payment_link && UUID.test(session.client_reference_id || "") && (session.amount_subtotal || 0) >= GIFT_BOX.amount) {
+    return session.client_reference_id.toLowerCase();
+  }
   return null;
 }
 
@@ -404,5 +408,5 @@ module.exports = {
   GiftError,
   sanitizeGiftPatch, sanitizeMeta, missingAnswers, buildGiftCheckout, paidUpdateFromSession, isGiftSession, giftIdOf, giftIdsOf, sheetRow,
   missingAnswersV2, buildMultiGiftCheckout, GIFT_BOX_V2,
-  createGift, updateGift, getGift, markGiftPaid, recordMilestone, syncGiftToSheet, syncPendingGifts, newGiftId,
+  siteFor, createGift, updateGift, getGift, markGiftPaid, recordMilestone, syncGiftToSheet, syncPendingGifts, newGiftId,
 };

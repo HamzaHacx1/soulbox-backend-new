@@ -269,19 +269,6 @@ function flattenObject(obj, prefix = "") {
 
 }
 
-function previewValue(value) {
-
-  if (value === undefined) return "[undefined]";
-
-  if (value === null) return "[null]";
-
-  if (value === "") return "[empty string]";
-
-  if (typeof value === "string") return value;
-
-  return JSON.stringify(value);
-
-}
 
 function firstValue(flattened, paths) {
 
@@ -452,17 +439,6 @@ async function saveSubmission(submission) {
 
     const headerRange = `${sheetName}!A1:ZZ1`;
 
-    console.log("[SubmissionService] Incoming submission snapshot", {
-
-      email: submission.email,
-
-      country: submission.country,
-
-      desireKeys: Object.keys(submission.desire || {}),
-
-      readerContextKeys: Object.keys(submission.reader_context || {}),
-
-    });
 
     const result = computeResults(submission);
     submission.result = result;
@@ -478,35 +454,6 @@ async function saveSubmission(submission) {
 
     console.log("[SubmissionService] Flattened payload keys", Object.keys(flattened));
 
-    console.log("[SubmissionService] New field raw check", {
-
-      "desire.genre_fluidity": previewValue(flattened["desire.genre_fluidity"]),
-
-      "desire.genre_fluidity.value": previewValue(flattened["desire.genre_fluidity.value"]),
-
-      "desire.plot_engine": previewValue(flattened["desire.plot_engine"]),
-
-      "desire.plot_engine.value": previewValue(flattened["desire.plot_engine.value"]),
-
-      "desire.genre_cluster": previewValue(flattened["desire.genre_cluster"]),
-
-      "desire.literary_depth_score": previewValue(flattened["desire.literary_depth_score"]),
-
-      wounds: previewValue(flattened.wounds),
-
-      "cultural_lens.final": previewValue(flattened["cultural_lens.final"]),
-
-      chosen_curator: previewValue(flattened.chosen_curator),
-
-      "reader_context.themes_issues": previewValue(flattened["reader_context.themes_issues"]),
-
-      "reader_context.issues_struggles": previewValue(flattened["reader_context.issues_struggles"]),
-
-      "reader_context.age_stage": previewValue(flattened["reader_context.age_stage"]),
-
-      "reader_context.age_stage.value": previewValue(flattened["reader_context.age_stage.value"]),
-
-    });
 
     const existing = await sheets.spreadsheets.values
 
@@ -590,83 +537,10 @@ async function saveSubmission(submission) {
 
     };
 
-    const mappingDebug = HEADERS.map((header) => {
 
-      const direct = flattened[header];
-
-      const fallbacks = FALLBACK_PATHS[header] || [];
-
-      let resolvedFrom = "none";
-
-      let resolvedValue = "";
-
-      if (direct !== undefined && direct !== null && direct !== "") {
-
-        resolvedFrom = header;
-
-        resolvedValue = direct;
-
-      } else {
-
-        for (const fb of fallbacks) {
-
-          if (flattened[fb] !== undefined && flattened[fb] !== null && flattened[fb] !== "") {
-
-            resolvedFrom = fb;
-
-            resolvedValue = flattened[fb];
-
-            break;
-
-          }
-
-        }
-
-      }
-
-      return {
-
-        header,
-
-        resolvedFrom,
-
-        resolvedValue: previewValue(resolvedValue),
-
-      };
-
-    });
-
-    console.log("[SubmissionService] Header mapping debug", mappingDebug);
 
     const row = headers.map((header) => getValue(header));
 
-    console.log("[SubmissionService] Final row preview", {
-
-      rowLength: row.length,
-
-      email: "[REDACTED]",
-
-      submitted_at: flattened.submitted_at,
-
-      "desire.genre_fluidity": previewValue(row[headers.indexOf("desire.genre_fluidity")]),
-
-      "desire.plot_engine": previewValue(row[headers.indexOf("desire.plot_engine")]),
-
-      "desire.genre_cluster": previewValue(row[headers.indexOf("desire.genre_cluster")]),
-
-      "desire.literary_depth_score": previewValue(row[headers.indexOf("desire.literary_depth_score")]),
-
-      wounds: previewValue(row[headers.indexOf("wounds")]),
-
-      "cultural_lens.final": previewValue(row[headers.indexOf("cultural_lens.final")]),
-
-      chosen_curator: previewValue(row[headers.indexOf("chosen_curator")]),
-
-      "reader_context.themes_issues": previewValue(row[headers.indexOf("reader_context.themes_issues")]),
-
-      "reader_context.age_stage": previewValue(row[headers.indexOf("reader_context.age_stage")]),
-
-    });
 
     await sheets.spreadsheets.values.append({
 
